@@ -32,13 +32,10 @@ const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .map((origin) => origin.trim())
   .filter(Boolean);
 
-console.log('[cors] allowedOrigins:', JSON.stringify(allowedOrigins));
-
 const corsOriginCheck = (origin, callback) => {
   if (!origin || allowedOrigins.includes(origin)) {
     callback(null, true);
   } else {
-    console.log('[cors] rejected origin:', JSON.stringify(origin));
     callback(new Error('Not allowed by CORS'));
   }
 };
